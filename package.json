@@ -4,9 +4,24 @@
   "publisher": "Majid Alinejad",
   "description": "a snippet for using consoli js",
   "version": "0.0.1",
+  "keywords": [
+    "console",
+    "fancy console",
+    "consoli",
+    "terminal",
+    "log",
+    "console.log()"
+  ],
+  "repository": "https://github.com/MajidAlinejad/consoli-snippet",
   "engines": {
     "vscode": "^1.81.0"
   },
+  "author": {
+    "name": "Majid Alinejad",
+    "email": "Alinejad.mj@gmail.com",
+    "url": "https://github.com/MajidAlinejad"
+  },
+  "license": "MIT",
   "categories": [
     "Snippets"
   ],
