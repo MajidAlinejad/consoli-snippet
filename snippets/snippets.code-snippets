@@ -1,1 +1,37 @@
-{}
+{
+  "csi": {
+    "prefix": "csi",
+    "body": ["consoli.log('$1');", "$2"],
+    "description": "Log output with consoli"
+  },
+  "consoli": {
+    "prefix": "consoli",
+    "body": ["consoli.log('$1');", "$2"],
+    "description": "Log output with consoli"
+  },
+  "csl": {
+    "prefix": "csl",
+    "body": ["consoli.log('$1');", "$2"],
+    "description": "Log output with consoli"
+  },
+  "csw": {
+    "prefix": "csw",
+    "body": ["consoli.warn('$1');", "$2"],
+    "description": "Warn output with consoli"
+  },
+  "cse": {
+    "prefix": "cse",
+    "body": ["consoli.error('$1');", "$2"],
+    "description": "Error output with consoli"
+  },
+  "css": {
+    "prefix": "css",
+    "body": ["consoli.success('$1');", "$2"],
+    "description": "Success output with consoli"
+  },
+  "cst": {
+    "prefix": "cst",
+    "body": ["consoli.tags?.$1('$2');", "$3"],
+    "description": "Tag output with consoli"
+  }
+}

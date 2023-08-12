@@ -1,6 +1,7 @@
 {
   "name": "consoli-snippet",
   "displayName": "consoli-snippet",
+  "publisher": "Majid Alinejad",
   "description": "a snippet for using consoli js",
   "version": "0.0.1",
   "engines": {
@@ -12,7 +13,7 @@
   "contributes": {
     "snippets": [
       {
-        "language": "javascript,typescript",
+        "language": "typescript",
         "path": "./snippets/snippets.code-snippets"
       }
     ]
