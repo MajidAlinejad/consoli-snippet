@@ -28,6 +28,6 @@ jobs:
           registry-url: https://registry.npmjs.org/
       - name: 🚀 Deploy Production
         if: ${{ github.ref == 'refs/heads/main' }}
-        run: vsce package && vsce publish
+        run: npm install -g @vscode/vsce && vsce package && vsce publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.VS_SECRET }}
