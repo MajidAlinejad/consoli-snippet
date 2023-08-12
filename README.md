@@ -1,65 +1,108 @@
-# consoli-snippet README
+# Consoli js
 
-This is the README for your extension "consoli-snippet". After writing up a brief description, we recommend including the following sections.
+![npm](https://img.shields.io/npm/dt/consolijs)
+![GitHub issues](https://img.shields.io/github/issues/MajidAlinejad/consolijs)
+![npm](https://img.shields.io/npm/v/consolijs)
+[![GitHub contributors](https://img.shields.io/github/contributors/MajidAlinejad/consolijs.svg)](https://GitHub.com/MajidAlinejad/consolijs/contributors/)
+[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/MajidAlinejad/consolijs/blob/master/LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-orange.svg)](https://github.com/MajidAlinejad/consolijs/compare)
+![GitHub Repo stars](https://img.shields.io/github/stars/MajidAlinejad/consolijs?style=social)
+
+<br />
+<div align="center">
+  <img src="./images/consoli.jpg" alt="consoli" title="consoli"  width="700">
+</div>
+<br />
+<br />
+
+Consoli is a new simple and fancy logger that help you even in production mode.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- ☑ Typescript.
+- ⭐️ tag property of logs.
+- 👁 see logs even in production.
+- ☄️ Colorize tags.
 
-For example if there is an image subfolder under your extension project workspace:
+## Installation
 
-\!\[feature X\]\(images/feature-x.png\)
+This module is distributed via npm which is bundled with node and should be installed as one of your project's `dependencies`:
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+```
+npm i consolijs
+```
 
-## Requirements
+**🚨This package is standalone and have no any other dependacy.🚨**
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+## Usage
 
-## Extension Settings
+`consoliClient.ts`
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+```JSX
+import { Consoli } from "consoli";
 
-For example:
+export const consoli = new Consoli({
 
-This extension contributes the following settings:
+  nodeEnv: import.meta.env.MODE,
+  secretKey: import.meta.env.VITE_CONSOLI,
+  defaultDeveloperMode: ["SUCCESS"],
+  tags: [{ displayName: "myTag", color: "#9f00a1" }],
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+});
 
-## Known Issues
+```
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+`main.ts`
 
-## Release Notes
+```JSX
+import { consoli } from "./consoliClient";
 
-Users appreciate release notes as you update your extension.
+window.consoli = consoli; // for global usage
+window.verbose = async () => {
+  await consoli.verbose();
+};
 
-### 1.0.0
+consoli.log("it a log consoli 💎💎");
+consoli.warn("it a warn consoli 🔶🔶");
+consoli.error("it a error consoli 🧯🧯");
+consoli.success("it a success consoli 🔋🔋");
+consoli.tags?.myTag("it a my tag consoli 🍇🍇");
 
-Initial release of ...
+```
 
-### 1.0.1
+`global.d.ts`
 
-Fixed issue #.
+```JSX
+interface Window {
+  verbose: () => Promise<void>;
+  consoli: Consoli<"myTag">;
+}
 
-### 1.1.0
+```
 
-Added features X, Y, and Z.
+## Usage in client
 
----
+**Press F12 , go to consol tab and write:**
 
-## Working with Markdown
+```JSX
+verbose()
+```
 
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
+**And you see :**
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
+<div style="display:flex">
+  <img src="./images/panel.jpg" alt="consoli" title="consoli"  width="400">
+  <img src="./images/panel2.jpg" alt="consoli" title="consoli"  width="400" height="120">
+</div>
 
-## For more information
+## Avalilible Params
 
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
+| property               | type                      | description                                 |
+| ---------------------- | ------------------------- | ------------------------------------------- |
+| `onMessageCallback`    | `void`                    | callback after get the message.             |
+| `defaultDeveloperMode` | `SUCCESS,INFO,WARN,ERROR` | default enabled options for developer mode. |
+| `tags`                 | `Array of Tags`           | .                                           |
 
-**Enjoy!**
+## LICENSE
+
+MIT
